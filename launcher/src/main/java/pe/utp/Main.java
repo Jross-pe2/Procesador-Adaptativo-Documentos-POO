@@ -18,8 +18,12 @@ public final class Main {
         this.cfg = cfg;
         this.repo = repo;
         gestor = new PluginManager(cfg.plugins());
-        if (!gestor.disponibles().containsAll(Set.of("Fast","Safe","Precise")))
-            throw new IllegalArgumentException("Faltan procesadores en config.json");
+        var faltantes = new TreeSet<>(Set.of("Fast", "Safe", "Precise"));
+        faltantes.removeAll(gestor.disponibles());
+        if (!faltantes.isEmpty()) {
+            throw new IllegalArgumentException("Faltan procesadores en config.json: "
+                + String.join(", ", faltantes));
+        }
         monitor = new AdaptiveMonitor(gestor,cfg.limiteBytes(),cfg.limiteMs());
     }
     public static void main(String[] args) throws Exception {

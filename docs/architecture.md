@@ -28,7 +28,7 @@ La punta triangular continua representa herencia y la discontinua, realización 
 
 ![Módulos](diagrams/componentes.svg)
 
-Las flechas van del consumidor a la dependencia. El núcleo importa el contrato y objetos del dominio. Los nombres concretos llegan al gestor desde el JSON. Reflection busca las clases en el classpath, valida su tipo antes de construirlas y comprueba la unicidad de cada ID. La aplicación falla al inicio si falta una estrategia requerida. Agregar un ID con una política nueva requiere modificar las reglas.
+Las flechas van del consumidor a la dependencia. El núcleo importa el contrato y objetos del dominio. Los nombres concretos llegan al gestor desde el JSON. Reflection busca las clases en el classpath, valida su tipo antes de construirlas y comprueba la unicidad de cada ID. La aplicación comprueba al inicio los identificadores Fast, Safe y Precise. Si faltan estrategias, el mensaje enumera sus identificadores en orden alfabético. Por ejemplo, al retirar la clase Scala de la lista de plugins, el diagnóstico identifica Precise. Esta comprobación sucede antes de abrir el menú. Agregar un ID con una política nueva requiere modificar las reglas.
 
 ## Secuencia de una petición
 
