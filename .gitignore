@@ -10,3 +10,10 @@ data/
 .project
 .settings/
 .DS_Store
+
+# Archivos de compilación
+target/
+*.class
+
+# NetBeans
+nbproject/
