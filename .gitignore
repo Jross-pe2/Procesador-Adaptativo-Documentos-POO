@@ -1,6 +1,29 @@
+# Carpetas de compilación de Maven
 target/
 data/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+
+# Archivos de NetBeans
+nbproject/private/
+nbbuild/
+dist/
+nbdist/
+.nb-gradle/
+
+# Archivos de entorno y configuraciones locales
 .env
+*.log
+*.tmp
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+
+# Base de datos H2
 *.mv.db
 *.trace.db
 .idea/
