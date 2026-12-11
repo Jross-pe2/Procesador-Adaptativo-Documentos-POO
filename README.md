@@ -4,6 +4,19 @@ Proyecto final de Programación Orientada a Objetos · Tema 2 · UTP
 
 Una aplicación de consola analiza texto o archivos TXT y selecciona una estrategia según la cantidad de bytes UTF-8 y la latencia de la operación anterior. Los dos plugins Java y el plugin Scala funcionan en una sola JVM. El historial H2 se conserva al salir.
 
+## Evidencias del proyecto
+
+| Criterio | Evidencia |
+|---|---|
+| Comprensión y UML | [Arquitectura](docs/architecture.md) y [diagrama de clases](docs/diagrams/clases.svg) |
+| POO y arquitectura | [Contrato genérico](plugin-api/src/main/java/pe/utp/Strategy.java) y [clase abstracta](plugin-api/src/main/java/pe/utp/BaseProcessor.java) |
+| Adaptación y Reflection | [Decisión por métricas](adaptive-core/src/main/java/pe/utp/AdaptiveMonitor.java) y [carga de clases](adaptive-core/src/main/java/pe/utp/PluginManager.java) |
+| Interoperabilidad y programación funcional | [Procesador Scala](plugins-scala/src/main/scala/pe/utp/PreciseProcessor.scala) y opción 2 con `ejemplos/extenso.txt` |
+| JDBC y configuración | [Repositorio JDBC](persistence/src/main/java/pe/utp/RegistroRepository.java), [esquema](db/schema.sql) y [configuración](config.json) |
+| Calidad | [Pruebas JUnit](launcher/src/test/java/pe/utp/) y [ejecuciones de Maven en GitHub Actions](https://github.com/Jross-pe2/Procesador-Adaptativo-Documentos-POO/actions/workflows/verificar.yml) |
+
+El informe, las diapositivas y la carpeta de evidencias recogen las mediciones de la entrega de referencia. Cada ejecución de GitHub Actions publica los resultados de la revisión correspondiente en el artefacto `resultados`.
+
 ## Preparación
 
 Instala un JDK 21 completo y Git. Abre la carpeta que contiene el POM padre, config.json y los dos scripts mvnw. En Windows puedes abrir INICIAR.cmd o ejecutar en PowerShell:
@@ -68,6 +81,6 @@ Reelaboración del [avance del equipo](https://github.com/aronvargasyucra-design
 
 ## Verificación del sistema
 
-En la opción 6, la línea «Regla aplicada» muestra los valores que provocaron la decisión. La opción 3 presenta cada registro con su ID y nota. Se verificaron 20 pruebas, incluidas la cancelación de una eliminación y la recuperación tras una entrada vacía. JaCoCo registró 175 de 181 líneas cubiertas (96,69 %).
+En la opción 6, la línea «Regla aplicada» muestra los valores que provocaron la decisión. La opción 3 presenta cada registro con su ID y nota. En la versión de referencia `9002174` se verificaron 20 pruebas, incluidas la cancelación de una eliminación y la recuperación tras una entrada vacía. JaCoCo registró 175 de 181 líneas cubiertas (96,69 %).
 
 Los datos de ejemplo contienen tildes. Por ello breve.txt tiene 46 caracteres y 48 bytes, mientras extenso.txt tiene 120000 caracteres y 126000 bytes.
