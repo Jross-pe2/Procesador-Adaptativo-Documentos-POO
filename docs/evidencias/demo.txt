@@ -1,4 +1,4 @@
-DOCUMENTOS | 102400 bytes | 500 ms | [Fast, Safe, Precise]
+DOCUMENTOS | 102400 bytes | 500 ms | [Precise, Safe, Fast]
 
 1 Texto   2 Archivo TXT   3 Historial   4 Anotar   5 Eliminar   6 Demo   0 Salir
 DEMO | Reloj simulado. Los algoritmos y JDBC se ejecutan realmente.
@@ -22,7 +22,7 @@ Caracteres = 46, palabras = 7. Conteo básico
 Regla aplicada: 48 bytes < 102400 bytes y 0 ms <= 500 ms
 
 1 Texto   2 Archivo TXT   3 Historial   4 Anotar   5 Eliminar   6 Demo   0 Salir
-Ruta sin comillas > #5  extenso.txt  |  Precise  |  126000 bytes  |  anterior 0 ms  |  actual 18 ms
+Ruta sin comillas > #5  extenso.txt  |  Precise  |  126000 bytes  |  anterior 0 ms  |  actual 22 ms
 Tamaño igual o superior al límite
 Caracteres = 120000, palabras = 24000. Distintas = 3, más frecuente = agua (12000)
 Regla aplicada: 126000 bytes >= 102400 bytes (prioridad de tamaño)

@@ -107,7 +107,7 @@ Modelo de objetos</h1>
 <h1><a class="anchor" id="autotoc_md4"></a>
 Dependencias de compilación</h1>
 <p><img src="diagrams/componentes.svg" alt="Módulos" style="pointer-events: none;" class="inline"/></p>
-<p>Las flechas van del consumidor a la dependencia. El núcleo importa el contrato y objetos del dominio. Los nombres concretos llegan al gestor desde el JSON. Reflection busca las clases en el classpath, valida su tipo antes de construirlas y comprueba la unicidad de cada ID. La aplicación falla al inicio si falta una estrategia requerida. Agregar un ID con una política nueva requiere modificar las reglas.</p>
+<p>Las flechas van del consumidor a la dependencia. El núcleo importa el contrato y objetos del dominio. Los nombres concretos llegan al gestor desde el JSON. Reflection busca las clases en el classpath, valida su tipo antes de construirlas y comprueba la unicidad de cada ID. La aplicación comprueba al inicio los identificadores Fast, Safe y Precise. Si faltan estrategias, el mensaje enumera sus identificadores en orden alfabético. Por ejemplo, al retirar la clase Scala de la lista de plugins, el diagnóstico identifica Precise. Esta comprobación sucede antes de abrir el menú. Agregar un ID con una política nueva requiere modificar las reglas.</p>
 <h1><a class="anchor" id="autotoc_md5"></a>
 Secuencia de una petición</h1>
 <div class="fragment"><div class="line">sequenceDiagram</div>

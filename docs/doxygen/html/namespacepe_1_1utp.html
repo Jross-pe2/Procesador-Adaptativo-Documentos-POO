@@ -150,9 +150,9 @@ Funciones</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Estadísticas comparables entre implementaciones. </p>
+<p>Estadísticas comparables entre implementaciones. Almacena la cantidad de caracteres, palabras y un detalle del análisis. </p>
 
-<p class="definition">Definición en la línea <a class="el" href="Analisis_8java_source.html#l00004">4</a> del archivo <a class="el" href="Analisis_8java_source.html">Analisis.java</a>.</p>
+<p class="definition">Definición en la línea <a class="el" href="Analisis_8java_source.html#l00007">7</a> del archivo <a class="el" href="Analisis_8java_source.html">Analisis.java</a>.</p>
 
 </div>
 </div>
@@ -195,7 +195,7 @@ Funciones</h2></td></tr>
 </div><div class="memdoc">
 <p>Configuración de la aplicación al iniciar. </p>
 
-<p class="definition">Definición en la línea <a class="el" href="Configuracion_8java_source.html#l00009">9</a> del archivo <a class="el" href="Configuracion_8java_source.html">Configuracion.java</a>.</p>
+<p class="definition">Definición en la línea <a class="el" href="Configuracion_8java_source.html#l00012">12</a> del archivo <a class="el" href="Configuracion_8java_source.html">Configuracion.java</a>.</p>
 
 </div>
 </div>
@@ -236,9 +236,9 @@ Funciones</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Estado previo a la decisión. La última latencia corresponde al documento anterior. </p>
+<p>Estado previo a la decisión adaptativa. Almacena el tamaño del documento y la latencia del procesamiento anterior. </p>
 
-<p class="definition">Definición en la línea <a class="el" href="Context_8java_source.html#l00004">4</a> del archivo <a class="el" href="Context_8java_source.html">Context.java</a>.</p>
+<p class="definition">Definición en la línea <a class="el" href="Context_8java_source.html#l00007">7</a> del archivo <a class="el" href="Context_8java_source.html">Context.java</a>.</p>
 
 </div>
 </div>
@@ -267,9 +267,29 @@ Funciones</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Entrada inmutable. Los umbrales usan octetos UTF-8, sin redondear. </p>
+<p>Representa un documento de entrada inmutable. Contiene el nombre y el texto, y calcula métricas </p>
+<p>Constructor del documento. Valida que el nombre y el texto no estén vacíos.</p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">nombre</td><td>El nombre del archivo o identificador del documento. </td></tr>
+    <tr><td class="paramname">texto</td><td>El contenido completo del documento. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>Excepciones</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">IllegalArgumentException</td><td>Si el nombre o el texto están vacíos o son nulos.</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>Calcula el tamaño del documento en bytes usando la codificación UTF-8.</p>
+<dl class="section return"><dt>Devuelve</dt><dd>El número de bytes que ocupa el texto.</dd></dl>
+<p>Cuenta la cantidad de caracteres reales (code points) en el texto.</p>
+<dl class="section return"><dt>Devuelve</dt><dd>El número de caracteres del documento.</dd></dl>
+<p>Separa el texto en palabras usando espacios en blanco como delimitadores.</p>
+<dl class="section return"><dt>Devuelve</dt><dd>Una lista de palabras encontradas en el texto.</dd></dl>
 
-<p class="definition">Definición en la línea <a class="el" href="Documento_8java_source.html#l00007">7</a> del archivo <a class="el" href="Documento_8java_source.html">Documento.java</a>.</p>
+<p class="definition">Definición en la línea <a class="el" href="Documento_8java_source.html#l00010">10</a> del archivo <a class="el" href="Documento_8java_source.html">Documento.java</a>.</p>
 
 </div>
 </div>

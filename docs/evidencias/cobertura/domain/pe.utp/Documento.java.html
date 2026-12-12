@@ -3,16 +3,50 @@
 import java.nio.charset.StandardCharsets;
 import java.util.*;
 
-/** Entrada inmutable. Los umbrales usan octetos UTF-8, sin redondear. */
+/**
+ * Representa un documento de entrada inmutable.
+ * Contiene el nombre y el texto, y calcula métricas 
+ */
 public record Documento(String nombre, String texto) {
-<span class="fc" id="L8">    public Documento {</span>
-<span class="pc bpc" id="L9" title="1 of 8 branches missed.">        if (nombre == null || nombre.isBlank() || texto == null || texto.isBlank())</span>
-<span class="fc" id="L10">            throw new IllegalArgumentException(&quot;Indique nombre y texto no vacío&quot;);</span>
-<span class="fc" id="L11">    }</span>
-<span class="fc" id="L12">    public int bytes() { return texto.getBytes(StandardCharsets.UTF_8).length; }</span>
-<span class="fc" id="L13">    public int caracteres() { return texto.codePointCount(0, texto.length()); }</span>
+    
+    /**
+     * Constructor del documento.
+     * Valida que el nombre y el texto no estén vacíos.
+     * 
+     * @param nombre El nombre del archivo o identificador del documento.
+     * @param texto El contenido completo del documento.
+     * @throws IllegalArgumentException Si el nombre o el texto están vacíos o son nulos.
+     */
+<span class="fc" id="L20">    public Documento {</span>
+<span class="pc bpc" id="L21" title="1 of 8 branches missed.">        if (nombre == null || nombre.isBlank() || texto == null || texto.isBlank())</span>
+<span class="fc" id="L22">            throw new IllegalArgumentException(&quot;Indique nombre y texto no vacío&quot;);</span>
+<span class="fc" id="L23">    }</span>
+
+    /**
+     * Calcula el tamaño del documento en bytes usando la codificación UTF-8.
+     * 
+     * @return El número de bytes que ocupa el texto.
+     */
+    public int bytes() { 
+<span class="fc" id="L31">        return texto.getBytes(StandardCharsets.UTF_8).length; </span>
+    }
+
+    /**
+     * Cuenta la cantidad de caracteres reales (code points) en el texto.
+     * 
+     * @return El número de caracteres del documento.
+     */
+    public int caracteres() { 
+<span class="fc" id="L40">        return texto.codePointCount(0, texto.length()); </span>
+    }
+
+    /**
+     * Separa el texto en palabras usando espacios en blanco como delimitadores.
+     * 
+     * @return Una lista de palabras encontradas en el texto.
+     */
     public List&lt;String&gt; palabras() {
-<span class="fc" id="L15">        return Arrays.asList(texto.strip().split(&quot;(?U)\\s+&quot;));</span>
+<span class="fc" id="L49">        return Arrays.asList(texto.strip().split(&quot;(?U)\\s+&quot;));</span>
     }
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>
