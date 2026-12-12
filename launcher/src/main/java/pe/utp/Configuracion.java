@@ -1,6 +1,9 @@
 package pe.utp;
 
 import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import com.google.gson.JsonParseException;
+import com.google.gson.Strictness;
 import java.util.*;
 import java.io.*;
 import java.nio.file.*;
@@ -14,6 +17,16 @@ public record Configuracion(int limiteBytes, long limiteMs, String url, List<Str
         plugins = List.copyOf(plugins);
     }
     public static Configuracion leer(Path p) throws IOException {
-        return Objects.requireNonNull(new Gson().fromJson(Files.readString(p), Configuracion.class));
+        String texto = Files.readString(p);
+        Gson gson = new GsonBuilder().setStrictness(Strictness.STRICT).create();
+        try {
+            Configuracion configuracion = gson.fromJson(texto, Configuracion.class);
+            if (configuracion == null) {
+                throw new IOException("Configuración vacía en " + p);
+            }
+            return configuracion;
+        } catch (JsonParseException e) {
+            throw new IOException("JSON inválido en " + p + ". Revise la sintaxis y los tipos de los campos.", e);
+        }
     }
 }
