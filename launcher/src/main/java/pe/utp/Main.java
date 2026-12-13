@@ -48,16 +48,26 @@ public final class Main {
             + ("Safe".equals(r.plugin()) ? " ms > " : " ms <= ") + cfg.limiteMs() + " ms";
     }
 
-    private void historial() throws SQLException {
+       private void historial() throws SQLException {
         var filas = repo.listar();
-        if (filas.isEmpty()) System.out.println("Todavía no hay registros.");
+        if (filas.isEmpty()) {
+            System.out.println("Todavía no hay registros.");
+            return;
+        }
+
+        long sumaTiempos = 0;
         for (Registro r : filas) {
             System.out.printf("%n#%d | %s | %s | %s | %d bytes%n", r.id(), r.nombre(),
                 r.plugin(), r.fecha(), r.bytes());
             System.out.printf("Anterior: %d ms | Actual: %d ms | %s%n%s%nNota: %s%n",
                 r.previa(), r.tiempo(), r.motivo(), r.resultado(),
                 r.nota().isBlank() ? "Sin nota" : r.nota());
+            sumaTiempos += r.tiempo();
         }
+
+        System.out.println("\n--- RESUMEN DEL HISTORIAL ---");
+        System.out.println("Total de registros: " + filas.size());
+        System.out.println("Tiempo promedio de procesamiento: " + (sumaTiempos / filas.size()) + " ms");
     }
     /** Sesión separada con duraciones controladas y registros identificados. */
     void demo() throws SQLException {
