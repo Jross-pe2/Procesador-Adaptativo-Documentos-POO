@@ -13,7 +13,15 @@ public record Configuracion(int limiteBytes, long limiteMs, String url, List<Str
             throw new IllegalArgumentException("Revise los umbrales o la ruta H2");
         plugins = List.copyOf(plugins);
     }
-    public static Configuracion leer(Path p) throws IOException {
-        return Objects.requireNonNull(new Gson().fromJson(Files.readString(p), Configuracion.class));
+       public static Configuracion leer(Path p) throws IOException {
+        try {
+            var conf = new Gson().fromJson(Files.readString(p), Configuracion.class);
+            if (conf == null) {
+                throw new IllegalArgumentException("El archivo config.json está vacío o mal formado.");
+            }
+            return conf;
+        } catch (Exception e) {
+            throw new IOException("Error crítico leyendo config.json: " + e.getMessage());
+        }
     }
 }
